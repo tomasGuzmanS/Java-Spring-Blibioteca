@@ -67,31 +67,32 @@ public class LibroRepository {
     }
 
 
-        //MEtodo eliminar median id
-        public void eliminar(int id){
-            //forma 1
-            Libro libro = buscarPorId(id);
-            if (libro != null){
-                listaLibros.remove(libro);
-            }
-
-            //Forma 2
-            int idPosicion = 0;
-            for (int i = 0; i < listaLibros.size(); 1++){
-                if(listaLibros.get(i).getId()== id){
-                    idPosicion = i;
-                    break;
-                }
-            }
-
-            if(idPosicion >0){
-                listaLibros.remove(idPosicion);
-            }
-
-            //otra alternativa
-            listaLibros.removeIf(x ->x.getId() == id);
-            
+    //MEtodo eliminar median id
+    public void eliminar(int id){
+        //forma 1
+        Libro libro = buscarPorId(id);
+        if (libro != null){
+            listaLibros.remove(libro);
         }
+
+        //Forma 2
+        int idPosicion = 0;
+        for (int i = 0; i < listaLibros.size(); i++){
+            if(listaLibros.get(i).getId()== id){
+                idPosicion = i;
+                    break;
+            }
+        }
+
+        if(idPosicion >0){
+            listaLibros.remove(idPosicion);
+        }
+
+        //otra alternativa
+        listaLibros.removeIf(x ->x.getId() == id);
+        
+    }
+
 
 
 
